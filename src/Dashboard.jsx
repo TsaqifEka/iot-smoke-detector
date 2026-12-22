@@ -22,7 +22,7 @@ export default function Dashboard({ token, onLogout }) {
   const [koneksiMqtt, setKoneksiMqtt] = useState(false);
   const topikKendali = 'tsaqif_ub_vm17/kendali_kipas';
 
-  const BASE_URL = "https://smoke-detect.my.id/api";
+  const BASE_URL = "/api";
 
   // ================= FUNGSI KONEKSI MQTT (WebSockets) =================
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function Dashboard({ token, onLogout }) {
   const ambilData = async () => {
     if (!token) return;
     try {
-      const response = await axios.get(`${BASE_URL}/api.php`, {
+      const response = await axios.get(`${BASE_URL}/sensor`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       

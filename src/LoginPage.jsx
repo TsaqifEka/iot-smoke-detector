@@ -9,8 +9,7 @@ export default function LoginPage({ onLoginSuccess, onGoBack }) {
   const [errorMsg, setErrorMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // const BASE_URL = "/api";
-  const BASE_URL = "https://smoke-detect.my.id/api";
+  const BASE_URL = "/api";
 
   const spotifyGreen = '#1ed760';
 
@@ -20,7 +19,7 @@ export default function LoginPage({ onLoginSuccess, onGoBack }) {
     setIsLoading(true);
     
     try {
-      const response = await axios.post(`${BASE_URL}/login.php`, {
+      const response = await axios.post(`${BASE_URL}/login`, {
         username: username,
         password: password
       }, {
